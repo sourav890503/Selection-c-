@@ -1,0 +1,32 @@
+#include<iostream>
+using namespace std;
+
+void selectionsort(int arr[], int n) {
+    int i, j, small;
+    for (i = 0; i < n - 1; i++) {
+        small = i;
+        for (j = i + 1; j < n; j++) {  // Fix: increment j, not i
+            if (arr[j] < arr[small])
+                small = j;
+        }
+        int temp = arr[small];
+        arr[small] = arr[i];
+        arr[i] = temp;
+    }
+}
+
+void printArr(int a[], int n) {
+    int i;
+    for (i = 0; i < n; i++)
+        cout << a[i] << " ";
+    cout << "\n";  // For better output formatting
+}
+
+int main() {
+    int a[] = {14, 33, 27, 10, 35, 19, 42, 44};  // Added missing semicolon.
+    int n = sizeof(a) / sizeof(a[0]);
+    printArr(a, n);
+    selectionsort(a, n);  // Corrected function name.
+    printArr(a, n);
+    return 0;
+}
